@@ -9,6 +9,23 @@ import { tryCatch } from "@/utils/tryCatch.ts";
 
 registerLocale(enLocale);
 
+const BUILD: string = "_3dD5yxnjfFz2_vNjirpf";
+
+const failedLocales = new Set<string>();
+
+type Country = {
+  MasterLabel: string;
+  COUNTRY__c: string;
+  Id: string;
+};
+
+export type LocaleSubscriptionResult = {
+  locale: string;
+  masterLabel: string;
+  alpha2: string;
+  data: unknown;
+};
+
 const ALPHA2_OVERRIDES: Record<string, string> = {
   "BOSNIA": "BA",
   "BRITISH VIRGIN ISLANDS": "VG",
@@ -38,22 +55,6 @@ function masterLabelToAlpha2(masterLabel: string): string | undefined {
   return alpha2;
 }
 
-const BUILD: string = "_3dD5yxnjfFz2_vNjirpf";
-
-const failedLocales = new Set<string>();
-
-type Country = {
-  MasterLabel: string;
-  COUNTRY__c: string;
-  Id: string;
-};
-
-export type LocaleSubscriptionResult = {
-  locale: string;
-  masterLabel: string;
-  alpha2: string;
-  data: unknown;
-};
 
 async function getCountries(): Promise<{
   returnValue: Country[];
@@ -160,8 +161,4 @@ export async function getAllSubscriptionPrices(): Promise<
       data: results[index],
     }),
   );
-}
-
-if (import.meta.main) {
-  await getAllSubscriptionPrices();
 }
